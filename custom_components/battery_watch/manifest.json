@@ -1,0 +1,13 @@
+{
+  "domain": "battery_watch",
+  "name": "Battery Watch",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["persistent_notification"],
+  "documentation": "https://github.com/baelinc/ha_battery_watch",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/baelinc/ha_battery_watch/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

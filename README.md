@@ -1,0 +1,30 @@
+# Battery Watch for Home Assistant
+
+Watches every battery in your system and notifies you when one drops below a threshold you choose.
+
+## Install
+1. Copy `custom_components/battery_watch` into your HA config folder (`/config/custom_components/battery_watch`).
+2. Restart Home Assistant.
+3. Settings → Devices & services → Add integration → **Battery Watch**.
+
+## What it tracks
+- `sensor` entities with device class **battery** (numeric %)
+- `binary_sensor` entities with device class **battery** (`on` = low)
+
+## Settings (changeable any time via the integration's Configure button)
+| Setting | Default | Notes |
+|---|---|---|
+| Low battery threshold | 20% | Alerts when a battery falls **below** this |
+| Notify services | – | Any `notify.*` service: mobile app, Telegram, SMTP, Alexa, etc. (multi-select) |
+| Notify entities | – | `notify` platform entities, via `notify.send_message` |
+| HA notifications | on | Persistent notification in the HA sidebar |
+| Repeat reminder | 24 h | 0 = only alert once per low event |
+| Ignore these batteries | – | Entities that never alert |
+
+You get one alert when a battery first drops below the threshold, optional reminders while it stays low, and the sidebar notification clears itself when everything recovers. Alert state survives restarts, so you won't be re-spammed.
+
+## Entities and services
+- `sensor.battery_watch_low_batteries` – count, with attributes listing each low device
+- `sensor.battery_watch_lowest_battery` – lowest % and which device
+- `battery_watch.check_now` – scan immediately
+- `battery_watch.send_report` – send every battery's level to your notifiers
