@@ -30,3 +30,5 @@ You get one alert when a battery first drops below the threshold, optional remin
 - `sensor.battery_watch_lowest_battery` – lowest % and which device
 - `battery_watch.check_now` – scan immediately
 - `battery_watch.send_report` – send every battery's level to your notifiers
+- `battery_watch.send_test` – send a test notification
+- Three buttons on the device page: **Send test notification**, **Send battery report**, **Check batteries now**

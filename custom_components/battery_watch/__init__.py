@@ -4,10 +4,15 @@ from __future__ import annotations
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall
 
-from .const import DOMAIN, SERVICE_CHECK_NOW, SERVICE_SEND_REPORT
+from .const import (
+    DOMAIN,
+    SERVICE_CHECK_NOW,
+    SERVICE_SEND_REPORT,
+    SERVICE_SEND_TEST,
+)
 from .monitor import BatteryMonitor
 
-PLATFORMS = ["sensor"]
+PLATFORMS = ["sensor", "button"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -28,6 +33,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
             for m in hass.data.get(DOMAIN, {}).values():
                 await m.async_send_report()
 
+        async def _send_test(_call: ServiceCall) -> None:
+            for m in hass.data.get(DOMAIN, {}).values():
+                await m.async_send_test()
+
+        hass.services.async_register(DOMAIN, SERVICE_SEND_TEST, _send_test)
         hass.services.async_register(DOMAIN, SERVICE_CHECK_NOW, _check_now)
         hass.services.async_register(DOMAIN, SERVICE_SEND_REPORT, _send_report)
 
@@ -41,6 +51,7 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         if not hass.data[DOMAIN]:
             hass.services.async_remove(DOMAIN, SERVICE_CHECK_NOW)
             hass.services.async_remove(DOMAIN, SERVICE_SEND_REPORT)
+            hass.services.async_remove(DOMAIN, SERVICE_SEND_TEST)
     return unloaded
 
 

@@ -20,3 +20,4 @@ STARTUP_DELAY_SECONDS = 30
 
 SERVICE_CHECK_NOW = "check_now"
 SERVICE_SEND_REPORT = "send_report"
+SERVICE_SEND_TEST = "send_test"

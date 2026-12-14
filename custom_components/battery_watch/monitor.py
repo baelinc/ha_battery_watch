@@ -222,13 +222,31 @@ class BatteryMonitor:
         )
         async_dispatcher_send(self.hass, self.signal)
 
+    async def async_send_test(self) -> None:
+        """Send a test message through every configured notifier."""
+        self.batteries = self._scan()
+        low = sum(1 for b in self.batteries.values() if b["low"])
+        message = (
+            "This is a test from Battery Watch. Your notifications are working.\n"
+            f"Threshold: {self.threshold:.0f}% · Tracking {len(self.batteries)} "
+            f"batteries · {low} low right now."
+        )
+        await self._async_send(
+            "Battery Watch test", message, include_persistent=True, suffix="test"
+        )
+        async_dispatcher_send(self.hass, self.signal)
+
     # ---- notifying -----------------------------------------------------
     @staticmethod
     def _format(items: list[dict[str, Any]]) -> str:
         return "\n".join(f"🔋 {b['name']}: {_fmt(b)}" for b in items)
 
     async def _async_send(
-        self, title: str, message: str, include_persistent: bool = False
+        self,
+        title: str,
+        message: str,
+        include_persistent: bool = False,
+        suffix: str = "report",
     ) -> None:
         for service in self.options.get(CONF_NOTIFY_SERVICES, []):
             try:
@@ -261,7 +279,7 @@ class BatteryMonitor:
                 self.hass,
                 message,
                 title=title,
-                notification_id=f"{PERSISTENT_ID}_report",
+                notification_id=f"{PERSISTENT_ID}_{suffix}",
             )
 
 

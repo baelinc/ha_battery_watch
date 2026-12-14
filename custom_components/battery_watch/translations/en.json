@@ -57,6 +57,10 @@
     "send_report": {
       "name": "Send report",
       "description": "Send the current level of every battery to your notifiers."
+    },
+    "send_test": {
+      "name": "Send test notification",
+      "description": "Send a test message through every notifier you configured."
     }
   }
 }
