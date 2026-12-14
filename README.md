@@ -1,3 +1,5 @@
+<p align="center"><img src="custom_components/battery_watch/brand/logo.png" alt="Battery Watch" width="520"></p>
+
 # Battery Watch for Home Assistant
 
 Watches every battery in your system and notifies you when one drops below a threshold you choose.
