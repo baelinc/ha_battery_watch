@@ -32,3 +32,10 @@ You get one alert when a battery first drops below the threshold, optional remin
 - `battery_watch.send_report` – send every battery's level to your notifiers
 - `battery_watch.send_test` – send a test notification
 - Three buttons on the device page: **Send test notification**, **Send battery report**, **Check batteries now**
+
+## Home dashboard (sidebar)
+Battery Watch also adds a full-screen **Home** dashboard to the Home Assistant sidebar: your house photo with a live sky
+(real sun and moon position, sunset colours, stars, clouds, rain, snow, lightning), plus alarm, door, climate, roof-light and
+battery cards. Toggle it in Configure → *Show the Home dashboard in the sidebar*.
+Entity ids are set in the `CFG` block at the top of `custom_components/battery_watch/dashboard/index.html`.
+Replace `dashboard/house.png` to use a different photo (sky cut out with a transparent background).

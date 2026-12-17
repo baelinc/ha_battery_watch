@@ -10,12 +10,14 @@
           "notify_entities": "Notify entities",
           "persistent_notification": "Show in Home Assistant notifications",
           "reminder_hours": "Repeat reminder every (hours, 0 = never)",
-          "exclude_entities": "Ignore these batteries"
+          "exclude_entities": "Ignore these batteries",
+          "show_dashboard": "Show the Home dashboard in the sidebar"
         },
         "data_description": {
           "notify_services": "Pick any notify.* service, e.g. mobile_app_your_phone, telegram, smtp, alexa_media.",
           "notify_entities": "Notify-platform entities (used with notify.send_message).",
-          "exclude_entities": "Battery entities that should never alert."
+          "exclude_entities": "Battery entities that should never alert.",
+          "show_dashboard": "Adds a full-screen house dashboard (weather, sun, moon, alarm, locks, batteries)."
         }
       }
     },
@@ -36,12 +38,14 @@
           "notify_entities": "Notify entities",
           "persistent_notification": "Show in Home Assistant notifications",
           "reminder_hours": "Repeat reminder every (hours, 0 = never)",
-          "exclude_entities": "Ignore these batteries"
+          "exclude_entities": "Ignore these batteries",
+          "show_dashboard": "Show the Home dashboard in the sidebar"
         },
         "data_description": {
           "notify_services": "Pick any notify.* service, e.g. mobile_app_your_phone, telegram, smtp, alexa_media.",
           "notify_entities": "Notify-platform entities (used with notify.send_message).",
-          "exclude_entities": "Battery entities that should never alert."
+          "exclude_entities": "Battery entities that should never alert.",
+          "show_dashboard": "Adds a full-screen house dashboard (weather, sun, moon, alarm, locks, batteries)."
         }
       }
     },

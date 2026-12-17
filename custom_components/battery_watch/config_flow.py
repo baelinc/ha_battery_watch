@@ -10,6 +10,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import selector
 
 from .const import (
+    CONF_DASHBOARD,
     CONF_EXCLUDE,
     CONF_NOTIFY_ENTITIES,
     CONF_NOTIFY_SERVICES,
@@ -89,6 +90,9 @@ def _schema(hass: HomeAssistant, d: dict[str, Any]) -> vol.Schema:
                     unit_of_measurement="h",
                 )
             ),
+            vol.Required(
+                CONF_DASHBOARD, default=d.get(CONF_DASHBOARD, True)
+            ): selector.BooleanSelector(),
             vol.Optional(
                 CONF_EXCLUDE, default=d.get(CONF_EXCLUDE, [])
             ): selector.EntitySelector(
