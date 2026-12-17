@@ -114,6 +114,24 @@
   #conn input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--card-line);background:rgba(255,255,255,.06);color:var(--ink);font-size:14px}
   #conn button{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:0;background:var(--amber);font-weight:600;font-size:15px}
 
+  /* lights & outlets panel */
+  #devBg{position:fixed;inset:0;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:20}
+  #devBg.on{display:flex}
+  #devPanel{width:min(1000px,95vw);max-height:86vh;display:flex;flex-direction:column;background:rgba(22,24,32,.94);border:1px solid var(--card-line);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .dh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px 10px}
+  .dh h2{font-size:20px;font-weight:600}
+  .dh button{padding:9px 16px;border-radius:12px;border:1px solid var(--card-line);background:rgba(255,255,255,.07);color:var(--ink);font-size:14px;font-family:inherit;margin-left:8px;cursor:pointer}
+  #devBody{overflow-y:auto;padding:0 22px 22px;-webkit-overflow-scrolling:touch}
+  .ah{display:flex;justify-content:space-between;align-items:center;margin:16px 0 8px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+  .ah button{font-size:11px;letter-spacing:.04em;text-transform:none;padding:5px 11px;border-radius:999px;border:1px solid var(--card-line);background:transparent;color:var(--ink-dim);cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .tile{border-radius:16px;padding:12px;background:rgba(255,255,255,.07);border:1px solid var(--card-line);display:flex;flex-direction:column;gap:4px;min-height:84px;cursor:pointer;transition:transform .12s,background .25s}
+  .tile:active{transform:scale(.97)}
+  .tile svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tile .tn{font-size:13px;font-weight:600;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .tile .ts{font-size:11px;opacity:.7}
+  .tile.on{background:linear-gradient(135deg,#ffb23e,#ff9230);color:#1a1205;border-color:transparent;box-shadow:0 6px 22px rgba(255,160,50,.35)}
+  .tile input[type=range]{width:100%;margin-top:4px;accent-color:#1a1205}
   @media (max-aspect-ratio:1/1){
     .cards{overflow-x:auto;padding-bottom:4px} .card{flex:0 0 42vw}
     .sum{max-width:60vw} .center{display:none}
@@ -170,6 +188,9 @@
   <div class="cards" id="cards"></div>
 </div>
 
+<div id="devBg"><div id="devPanel">
+  <div class="dh"><h2>Lights &amp; outlets</h2><div><button id="allLightsOff">All lights off</button><button id="devClose">Close</button></div></div>
+  <div id="devBody"></div></div></div>
 <div id="sheetBg"><div id="sheet"></div></div>
 <div id="msg"></div>
 <div id="conn"><div>
@@ -198,6 +219,8 @@ const CFG = {
     check:  "button.battery_watch_check_batteries_now",
     test:   "button.battery_watch_send_test_notification"
   },
+  hideDevices: [],                              // lights/switches to leave out of the panel, e.g. ["switch.blinds"]
+  confirmPattern: /printer|ender|prusa|server|nas\b|freezer/i,   // asks before turning these OFF
   lat: 30.27,                                   // used to estimate where the moon is
   units: { temp: "°", wind: "mph" }
 };
@@ -223,6 +246,7 @@ const ICON = {
   cloud:'<path d="M7 18a4 4 0 010-8 5.5 5.5 0 0110.5 1.5A3.3 3.3 0 0117 18z"/>',
   rain:'<path d="M7 14a4 4 0 010-8 5.5 5.5 0 0110.5 1.5A3.3 3.3 0 0117 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
   snow:'<path d="M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9"/>',
+  plug:'<path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 01-12 0zM12 18v4"/>',
   bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6z"/>', fog:'<path d="M4 9h16M6 13h12M4 17h16"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24">${ICON[k]}</svg>`;
@@ -236,6 +260,7 @@ function parentHA(){
   return null;
 }
 function startParent(el){
+  parentEl=el;
   const pull=()=>{ const h=el.hass; if(h){ S=h.states; schedule(); } };
   pull(); setInterval(pull,1500);
   T.call=(d,s,data)=>el.hass.callService(d,s,data);
@@ -248,7 +273,7 @@ function startSocket(){
   if(!token){ $("#conn").classList.add("on");
     $("#tokBtn").onclick=()=>{ token=$("#tok").value.trim(); if(!token)return; localStorage.setItem("hd_token",token); $("#conn").classList.remove("on"); open(); };
   } else open();
-  let ws,id=1,pending={};
+  let ws,id=1,pending={},statesId=0,regReq={};
   function open(){
     ws=new WebSocket(wsUrl);
     ws.onmessage=e=>{
@@ -256,11 +281,13 @@ function startSocket(){
       if(m.type==="auth_required") ws.send(JSON.stringify({type:"auth",access_token:token}));
       else if(m.type==="auth_invalid"){ localStorage.removeItem("hd_token"); token=null; $("#conn").classList.add("on"); }
       else if(m.type==="auth_ok"){
-        ws.send(JSON.stringify({id:id++,type:"get_states"}));
+        ws.send(JSON.stringify({id:(statesId=id++),type:"get_states"}));
+        for(const t of ["entity","device","area"]){ const i=id++; regReq[i]=t; ws.send(JSON.stringify({id:i,type:`config/${t}_registry/list`})); }
         ws.send(JSON.stringify({id:id++,type:"subscribe_events",event_type:"state_changed"}));
       }
       else if(m.type==="result"){
-        if(Array.isArray(m.result)){ S={}; m.result.forEach(s=>S[s.entity_id]=s); schedule(); }
+        if(m.id===statesId&&Array.isArray(m.result)){ S={}; m.result.forEach(s=>S[s.entity_id]=s); schedule(); }
+        else if(regReq[m.id]&&m.success){ REGRAW[regReq[m.id]]=m.result; }
         const p=pending[m.id]; if(p){ delete pending[m.id]; m.success?p.res(m.result):p.rej(new Error(m.error&&m.error.message||"failed")); }
       }
       else if(m.type==="event"&&m.event.event_type==="state_changed"){
@@ -286,10 +313,20 @@ function startDemo(){
     "climate.hallway":A("heat",{current_temperature:72.7,temperature:72,hvac_modes:["off","heat","cool","heat_cool"]}),
     "camera.nexus_7":A("unavailable"),
     "light.fpp_roof_a":A("on"),"light.fpp_roof_b":A("on"),"light.fpp_fence_a":A("on"),
+    "light.living_room":A("on",{friendly_name:"Living Room Light",brightness:180}),"light.kitchen":A("off",{friendly_name:"Kitchen Light",brightness:0}),
+    "light.bedroom_leds":A("on",{friendly_name:"Bedroom LEDs",brightness:90}),
+    "switch.lamp":A("on",{friendly_name:"Lamp"}),"switch.back_porch":A("off",{friendly_name:"Back Porch"}),"switch.bed_fan":A("off",{friendly_name:"Bed Fan"}),
+    "switch.ender_s1":A("on",{friendly_name:"Ender S1"}),
     [CFG.battery.count]:A("2",{low_batteries:[{name:"Hall Sensor",level:12},{name:"Back Door Lock",level:18}]}),
     [CFG.battery.lowest]:A("12",{name:"Hall Sensor"})
   };
-  T.call=async(d,s)=>{ msg(`Demo: ${d}.${s}`) };
+  REGRAW={entity:[{entity_id:"light.living_room",area_id:"living"},{entity_id:"switch.lamp",area_id:"living"},{entity_id:"light.kitchen",area_id:"kitchen"},
+    {entity_id:"light.bedroom_leds",area_id:"bed"},{entity_id:"switch.bed_fan",area_id:"bed"},{entity_id:"switch.ender_s1",area_id:"bed"},{entity_id:"switch.back_porch",area_id:"out"}],
+    device:[],area:[{area_id:"living",name:"Living Room"},{area_id:"kitchen",name:"Kitchen"},{area_id:"bed",name:"My Bedroom"},{area_id:"out",name:"Outside"}]};
+  T.call=async(d,sv,data)=>{ const ids=[].concat(data.entity_id||[]);
+    ids.forEach(k=>{ if(!S[k]) return; const on_=sv==="turn_on"||(sv==="toggle"&&S[k].state!=="on");
+      if(sv==="turn_on"||sv==="turn_off"||sv==="toggle") S[k]={...S[k],state:on_?"on":"off"}; });
+    schedule(); };
   schedule();
 }
 
@@ -337,6 +374,7 @@ function render(){
   updateScene(elev, sn, wc, roofLights().length>0 || q.get("glow")==="1");
 
   renderCards(lock,lockS,alarmS);
+  if(devOpen) renderDev();
 }
 
 function alarmSummary(){
@@ -358,9 +396,9 @@ function renderCards(lock,lockS,alarmS){
   const cam=CFG.cameras.filter(on); if(cam.length) cards.push({k:"cam",icon:"cam",name:"Cameras",value:`${cam.length} live`,sub:"Tap to view",tone:"",tap:()=>msg("Camera view: add a picture-entity here")});
   const cl=CFG.climate.find(on); if(cl){ const a=st(cl).attributes, mode=st(cl).state;
     cards.push({k:"clim",icon:"flame",name:"Climate",value:mode==="off"?"Off":title(mode),sub:`Now ${fmt1(a.current_temperature)}° · set ${fmt1(a.temperature)}°`,tone:mode==="off"?"":"warn",tap:()=>climSheet(cl)}); }
-  const rl=Object.keys(S).filter(k=>k.startsWith(CFG.roofLightsPrefix)&&on(k));
-  const rlAll=Object.keys(S).filter(k=>k.startsWith(CFG.roofLightsPrefix));
-  if(rlAll.length) cards.push({k:"lights",icon:"bulb",name:"Roof lights",value:rl.length?"On":"Off",sub:`${rl.length} of ${rlAll.length} on`,tone:rl.length?"warn":"",tap:lightSheet});
+  const devs=deviceList();
+  if(devs.length){ const n=devs.filter(d=>d.isOn).length;
+    cards.push({k:"devs",icon:"bulb",name:"Lights & outlets",value:n?`${n} on`:"All off",sub:`${devs.length} devices`,tone:n?"warn":"",tap:openDev}); }
   if(on(CFG.battery.count)){ const n=Math.round(num(st(CFG.battery.count).state)||0), lo=on(CFG.battery.lowest)?num(st(CFG.battery.lowest).state):null, ln=st(CFG.battery.lowest)&&st(CFG.battery.lowest).attributes.name;
     cards.push({k:"batt",icon:"batt",name:"Batteries",value:n?`${n} low`:"All good",sub:lo!=null?`Lowest ${Math.round(lo)}%${ln?" · "+ln:""}`:"No data",tone:n?"bad":"good",tap:battSheet}); }
 
@@ -370,6 +408,83 @@ function renderCards(lock,lockS,alarmS){
     d.innerHTML=`<div class="ch"><span class="ic">${svg(c.icon)}</span>${c.name}<span class="chev">›</span></div><div class="cb"><div class="cv">${c.value}</div><div class="cs">${c.sub}</div></div>`;
     d.onclick=c.tap; box.appendChild(d); });
 }
+
+/* =====================  lights & outlets panel  ===================== */
+let REGRAW={}, parentEl=null, devOpen=false, sliding=false;
+function reg(){
+  const R={ent:{},dev:{},areas:{}};
+  if(parentEl&&parentEl.hass){ const h=parentEl.hass;
+    for(const [k,e] of Object.entries(h.entities||{})) R.ent[k]={area_id:e.area_id,device_id:e.device_id,cat:e.entity_category,hidden:!!e.hidden};
+    for(const [k,d] of Object.entries(h.devices||{})) R.dev[k]=d.area_id;
+    for(const [k,a] of Object.entries(h.areas||{})) R.areas[k]=a.name;
+  } else if(REGRAW.entity){
+    REGRAW.entity.forEach(e=>R.ent[e.entity_id]={area_id:e.area_id,device_id:e.device_id,cat:e.entity_category,hidden:!!e.hidden_by});
+    (REGRAW.device||[]).forEach(d=>R.dev[d.id]=d.area_id);
+    (REGRAW.area||[]).forEach(a=>R.areas[a.area_id]=a.name);
+  }
+  return R;
+}
+function deviceList(){
+  const R=reg(), out=[], roof={eids:[],area:"Outside"};
+  for(const eid of Object.keys(S)){
+    const dom=eid.split(".")[0]; if(dom!=="light"&&dom!=="switch") continue;
+    if(S[eid].state==="unavailable"||CFG.hideDevices.includes(eid)) continue;
+    const e=R.ent[eid]||{}; if(e.cat||e.hidden) continue;
+    if(dom==="light"&&eid.startsWith(CFG.roofLightsPrefix)){ roof.eids.push(eid); continue; }
+    const aid=e.area_id||(e.device_id&&R.dev[e.device_id])||null;
+    out.push({eids:[eid],domain:dom,name:S[eid].attributes.friendly_name||eid,area:aid?(R.areas[aid]||aid):"Other",
+      outlet:dom==="switch",isOn:S[eid].state==="on",attrs:S[eid].attributes});
+  }
+  if(roof.eids.length) out.push({eids:roof.eids,domain:"light",name:"Roof & fence lights",area:roof.area,outlet:false,
+      isOn:roof.eids.some(k=>S[k].state==="on"),attrs:{}});
+  return out;
+}
+async function toggleItem(i){
+  if(i.domain==="switch"&&i.isOn&&CFG.confirmPattern.test(i.name)&&!confirm(`Turn off ${i.name}?`)) return;
+  try{ if(i.eids.length>1) await T.call(i.domain,i.isOn?"turn_off":"turn_on",{entity_id:i.eids});
+       else await T.call(i.domain,"toggle",{entity_id:i.eids[0]}); }
+  catch(e){ msg("Failed: "+e.message); }
+}
+function renderDev(){
+  if(sliding) return;
+  const items=deviceList(), body=$("#devBody"), sc=body.scrollTop, groups={};
+  items.forEach(i=>(groups[i.area]=groups[i.area]||[]).push(i));
+  const names=Object.keys(groups).sort((a,b)=>a==="Other"?1:b==="Other"?-1:a.localeCompare(b));
+  body.innerHTML="";
+  names.forEach(n=>{
+    const list=groups[n].sort((a,b)=>a.name.localeCompare(b.name)), lights=list.filter(i=>i.domain==="light");
+    const head=document.createElement("div"); head.className="ah"; const t=document.createElement("span"); t.textContent=n; head.appendChild(t);
+    if(lights.some(i=>i.isOn)){ const b=document.createElement("button"); b.textContent="Lights off";
+      b.onclick=()=>T.call("light","turn_off",{entity_id:lights.flatMap(i=>i.eids)}).catch(e=>msg("Failed: "+e.message)); head.appendChild(b); }
+    const grid=document.createElement("div"); grid.className="grid";
+    list.forEach(i=>{
+      const d=document.createElement("div"); d.className="tile"+(i.isOn?" on":"");
+      d.innerHTML=svg(i.outlet?"plug":"bulb");
+      const nm=document.createElement("div"); nm.className="tn"; nm.textContent=i.name;
+      const sub=document.createElement("div"); sub.className="ts"; sub.textContent=i.isOn?"On":"Off";
+      d.append(nm,sub);
+      if(i.isOn&&i.domain==="light"&&i.eids.length===1&&i.attrs.brightness!=null){
+        const r=document.createElement("input"); r.type="range"; r.min=1; r.max=100; r.value=Math.round(i.attrs.brightness/255*100);
+        sub.textContent=`On · ${r.value}%`;
+        ["pointerdown","touchstart","mousedown"].forEach(ev=>r.addEventListener(ev,e=>{sliding=true;e.stopPropagation();}));
+        ["pointerup","touchend","mouseup","change"].forEach(ev=>r.addEventListener(ev,()=>{setTimeout(()=>sliding=false,300);}));
+        r.onclick=e=>e.stopPropagation();
+        r.onchange=()=>T.call("light","turn_on",{entity_id:i.eids[0],brightness_pct:+r.value}).catch(e=>msg("Failed: "+e.message));
+        d.appendChild(r);
+      }
+      d.onclick=()=>toggleItem(i); grid.appendChild(d);
+    });
+    const sec=document.createElement("div"); sec.append(head,grid); body.appendChild(sec);
+  });
+  if(!items.length) body.innerHTML='<p style="padding:20px;color:var(--ink-dim)">No lights or outlets found.</p>';
+  body.scrollTop=sc;
+}
+function openDev(){ devOpen=true; $("#devBg").classList.add("on"); renderDev(); }
+function closeDev(){ devOpen=false; $("#devBg").classList.remove("on"); }
+$("#devClose").onclick=closeDev;
+$("#devBg").addEventListener("click",e=>{ if(e.target.id==="devBg") closeDev(); });
+$("#allLightsOff").onclick=()=>{ const ids=deviceList().filter(i=>i.domain==="light"&&i.isOn).flatMap(i=>i.eids);
+  if(ids.length) T.call("light","turn_off",{entity_id:ids}).catch(e=>msg("Failed: "+e.message)); };
 
 /* =====================  sheets (controls)  ===================== */
 function sheet(t,lines,acts){

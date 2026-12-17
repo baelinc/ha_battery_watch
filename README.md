@@ -38,4 +38,5 @@ Battery Watch also adds a full-screen **Home** dashboard to the Home Assistant s
 (real sun and moon position, sunset colours, stars, clouds, rain, snow, lightning), plus alarm, door, climate, roof-light and
 battery cards. Toggle it in Configure → *Show the Home dashboard in the sidebar*.
 Entity ids are set in the `CFG` block at the top of `custom_components/battery_watch/dashboard/index.html`.
+The **Lights & outlets** card opens a panel with every light and smart outlet grouped by area (toggle, dimmer, per-room and all-lights-off; outlets are never switched by the "off" buttons, and printer-like outlets ask first).
 Replace `dashboard/house.png` to use a different photo (sky cut out with a transparent background).
