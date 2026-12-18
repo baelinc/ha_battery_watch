@@ -40,3 +40,8 @@ battery cards. Toggle it in Configure → *Show the Home dashboard in the sideba
 Entity ids are set in the `CFG` block at the top of `custom_components/battery_watch/dashboard/index.html`.
 The **Lights & outlets** card opens a panel with every light and smart outlet grouped by area (toggle, dimmer, per-room and all-lights-off; outlets are never switched by the "off" buttons, and printer-like outlets ask first).
 Replace `dashboard/house.png` to use a different photo (sky cut out with a transparent background).
+
+### Dashboard settings (gear icon, top right)
+Saved per device, so a 7" wall tablet can differ from your phone: text size (auto-picks a larger size on small screens), weather summary on/off,
+24-hour clock, text backdrop, card order and visibility, which entities feed each card, lights to hide, animations, glow mode, scene brightness,
+and a time-of-day / weather preview.
