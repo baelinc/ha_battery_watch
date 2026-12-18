@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1482 420" width="1482" height="420">
+  <defs>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dc957"/><stop offset=".55" stop-color="#56a644"/><stop offset="1" stop-color="#2f7a33"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe5d2"/><stop offset="1" stop-color="#cbbfa8"/></linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb4d3"/><stop offset=".5" stop-color="#2d516d"/><stop offset="1" stop-color="#1b3347"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="roofG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f5f9"/><stop offset="1" stop-color="#a9b8ca"/></linearGradient>
+    <linearGradient id="fascia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#dde5ee"/><stop offset="1" stop-color="#9fb0c4"/></linearGradient>
+    <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa8b8"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9bad"/></linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8c5a33"/></linearGradient>
+    <linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a110c"/><stop offset="1" stop-color="#3a281d"/></linearGradient>
+    <linearGradient id="fence" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c7a5a"/><stop offset="1" stop-color="#6b523c"/></linearGradient>
+    <linearGradient id="slab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a3adb9"/><stop offset="1" stop-color="#6f7a88"/></linearGradient>
+    <linearGradient id="grav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e3d5"/><stop offset="1" stop-color="#bdb5a3"/></linearGradient>
+    <radialGradient id="bush" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#78d06a"/><stop offset="1" stop-color="#2f7d3a"/></radialGradient>
+    <linearGradient id="bin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8a5c"/><stop offset=".5" stop-color="#52b987"/><stop offset="1" stop-color="#276f4a"/></linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd8ee"/><stop offset="1" stop-color="#5fa4d6"/></linearGradient>
+    <pattern id="ribs" width="22" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="url(#roofG)" opacity="0"/><rect x="0" width="2.4" height="10" fill="#8ea1b8" opacity=".55"/><rect x="2.4" width="1.4" height="10" fill="#fff" opacity=".7"/></pattern>
+    <pattern id="boards" width="11" height="10" patternUnits="userSpaceOnUse"><rect width="1.6" height="10" fill="#000" opacity=".28"/></pattern>
+    <pattern id="gravp" width="14" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#a79f8f" opacity=".55"/><circle cx="10" cy="7" r="1.1" fill="#fff" opacity=".6"/><circle cx="6" cy="9" r="1" fill="#8c8474" opacity=".45"/></pattern>
+    <pattern id="bands" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><rect width="23" height="46" fill="#fff" opacity=".07"/></pattern>
+    <filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="soft2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+
+  <!-- lawn -->
+  <path d="M0 276 L880 296 L1148 218 L1482 218 L1482 420 L0 420 Z" fill="url(#lawn)"/>
+  <path d="M0 276 L880 296 L1148 218 L1482 218 L1482 420 L0 420 Z" fill="url(#bands)"/>
+
+  <!-- fences -->
+  <rect x="0" y="186" width="124" height="92" fill="url(#fence)"/><rect x="0" y="186" width="124" height="92" fill="url(#boards)"/>
+  <rect x="1010" y="186" width="140" height="78" fill="url(#fence)"/><rect x="1010" y="186" width="140" height="78" fill="url(#boards)"/>
+  <rect x="0" y="184" width="124" height="3" fill="#fff" opacity=".25"/><rect x="1010" y="184" width="140" height="3" fill="#fff" opacity=".25"/>
+  <!-- trailer -->
+  <rect x="0" y="100" width="95" height="90" fill="url(#roofG)"/><rect x="0" y="100" width="95" height="4" fill="#fff" opacity=".8"/>
+  <rect x="8" y="150" width="30" height="30" rx="2" fill="url(#glass)"/>
+
+  <!-- house wall -->
+  <rect x="165" y="126" width="842" height="66" fill="url(#wall)"/>
+  <path d="M165 150 H1007 M165 168 H1007" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
+  <rect x="165" y="126" width="842" height="16" fill="#000" opacity=".14"/>
+  <!-- windows -->
+  <g>
+    <rect x="228" y="133" width="52" height="49" rx="2" fill="url(#glass)"/><rect x="228" y="133" width="52" height="49" rx="2" fill="url(#sheen)"/>
+    <rect x="542" y="133" width="58" height="49" rx="2" fill="url(#glass)"/><rect x="542" y="133" width="58" height="49" rx="2" fill="url(#sheen)"/>
+    <rect x="607" y="133" width="58" height="49" rx="2" fill="url(#glass)"/><rect x="607" y="133" width="58" height="49" rx="2" fill="url(#sheen)"/>
+    <rect x="800" y="140" width="36" height="36" rx="2" fill="url(#glass)"/><rect x="800" y="140" width="36" height="36" rx="2" fill="url(#sheen)"/>
+    <rect x="925" y="140" width="36" height="36" rx="2" fill="url(#glass)"/><rect x="925" y="140" width="36" height="36" rx="2" fill="url(#sheen)"/>
+    <rect x="668" y="133" width="38" height="52" rx="2" fill="#2a1f1a"/><rect x="668" y="133" width="38" height="52" rx="2" fill="url(#sheen)" opacity=".5"/>
+  </g>
+  <g fill="none" stroke="#f7f3ea" stroke-opacity=".9" stroke-width="2.4"><rect x="228" y="133" width="52" height="49" rx="2"/><rect x="542" y="133" width="58" height="49" rx="2"/><rect x="607" y="133" width="58" height="49" rx="2"/><rect x="800" y="140" width="36" height="36" rx="2"/><rect x="925" y="140" width="36" height="36" rx="2"/></g>
+
+  <!-- under-deck -->
+  <rect x="120" y="248" width="890" height="50" fill="url(#under)"/>
+  <g stroke="#6d4a30" stroke-opacity=".6" stroke-width="2.2"><path d="M160 252 V296 M230 252 V296 M290 252 V296 M360 252 V296 M470 252 V296 M560 252 V296 M600 252 V296 M690 252 V296 M760 252 V296 M850 252 V296 M900 252 V296"/></g>
+  <!-- deck + rail -->
+  <rect x="118" y="236" width="896" height="14" rx="2" fill="url(#deck)"/><rect x="118" y="236" width="896" height="2.4" fill="#fff" opacity=".4"/>
+  <rect x="124" y="184" width="880" height="8" rx="3" fill="url(#deck)"/><rect x="124" y="184" width="880" height="2" fill="#fff" opacity=".45"/>
+  <g stroke="#5f3d22" stroke-opacity=".85" stroke-width="3"><path d="M140 193 V236 M170 193 V236 M200 193 V236 M262 193 V236 M295 193 V236 M330 193 V236 M365 193 V236 M400 193 V236 M440 193 V236 M470 193 V236 M500 193 V236 M530 193 V236 M560 193 V236 M590 193 V236 M620 193 V236 M650 193 V236 M680 193 V236 M760 193 V236 M790 193 V236 M820 193 V236 M850 193 V236 M880 193 V236 M910 193 V236 M940 193 V236 M975 193 V236"/></g>
+  <rect x="124" y="193" width="880" height="43" fill="#000" opacity=".1"/>
+  <!-- patio furniture -->
+  <g><rect x="262" y="198" width="26" height="34" rx="5" fill="#4a4540"/><rect x="312" y="206" width="52" height="26" rx="6" fill="#4a4540"/><rect x="580" y="205" width="46" height="26" rx="6" fill="#4a4540"/>
+     <rect x="574" y="204" width="22" height="26" rx="3" fill="#f1f4f8"/><rect x="664" y="204" width="34" height="26" rx="3" fill="#f1f4f8"/></g>
+
+  <!-- steps -->
+  <path d="M126 292 L126 238 L216 238 L216 292 Z" fill="url(#deck)"/>
+  <g stroke="#000" stroke-opacity=".28" stroke-width="2.2" fill="none"><path d="M130 248 H214 M130 260 H214 M130 272 H214 M130 284 H214"/></g>
+  <path d="M952 294 L1030 294 L1030 200 L1000 200 L1000 236 L952 250 Z" fill="url(#deck)"/>
+  <g stroke="#000" stroke-opacity=".28" stroke-width="2.2" fill="none"><path d="M956 262 H1028 M956 274 H1028 M956 286 H1028"/></g>
+
+  <!-- contact shadows on lawn -->
+  <g fill="#0b2a12" opacity=".4" filter="url(#soft)"><ellipse cx="505" cy="296" rx="52" ry="8"/><ellipse cx="919" cy="299" rx="36" ry="6"/><ellipse cx="560" cy="302" rx="440" ry="8"/></g>
+  <!-- shrub, feeders, bin -->
+  <ellipse cx="505" cy="264" rx="40" ry="32" fill="url(#bush)"/><ellipse cx="326" cy="268" rx="18" ry="22" fill="url(#bush)"/><ellipse cx="686" cy="276" rx="14" ry="18" fill="url(#bush)"/>
+  <path d="M368 238 V318" stroke="#2c2c30" stroke-width="3"/><path d="M352 246 H390" stroke="#2c2c30" stroke-width="2.6"/>
+  <rect x="340" y="248" width="20" height="22" rx="3" fill="#f5c64a"/><rect x="376" y="252" width="20" height="22" rx="3" fill="#f5c64a"/>
+  <rect x="896" y="232" width="46" height="66" rx="6" fill="url(#bin)"/><rect x="892" y="228" width="54" height="10" rx="4" fill="#256b47"/>
+  <path d="M455 150 v34" stroke="#2c2c30" stroke-width="2.6"/><circle cx="460" cy="146" r="9" fill="#e6ecf3"/>
+
+  <!-- flag -->
+  <path d="M690 172 H770" stroke="#2c2c30" stroke-width="3" fill="none"/>
+  <path d="M697 174 H746 V246 L722 236 L697 246 Z" fill="url(#flag)"/>
+  <circle cx="712" cy="198" r="7" fill="#ff6f61"/><circle cx="730" cy="190" r="6" fill="#ffd54a"/><circle cx="722" cy="214" r="8" fill="#b77bd8"/><circle cx="708" cy="226" r="6" fill="#ff8fb1"/><circle cx="735" cy="228" r="6" fill="#7ad37a"/>
+
+  <!-- roofs -->
+  <path d="M150 102 L185 62 L1002 58 L1022 102 Z" fill="url(#roofG)"/><path d="M150 102 L185 62 L1002 58 L1022 102 Z" fill="url(#ribs)"/>
+  <path d="M185 62 L1002 58" stroke="#fff" stroke-width="2" opacity=".8"/>
+  <path d="M548 102 L668 55 L792 102 Z" fill="#f7fafc"/><path d="M548 102 L668 55 L792 102 Z" fill="url(#sheen)" opacity=".6"/>
+  <path d="M594 100 L668 70 L744 100" fill="none" stroke="#9fb0c4" stroke-width="2.4" opacity=".8"/>
+
+  <!-- carport slab, curb, gravel -->
+  <path d="M803 296 L1035 284 L1200 290 L1395 358 L820 360 Z" fill="url(#slab)"/>
+  <path d="M803 296 L1035 284 L1200 290 L1395 358 L820 360 Z" fill="url(#sheen)" opacity=".35"/>
+  <path d="M800 296 L812 296 L822 360 L808 358 Z" fill="#f4f4ef"/>
+  <path d="M884 362 L1396 360 L1482 396 L1482 420 L902 420 Z" fill="url(#grav)"/><path d="M884 362 L1396 360 L1482 396 L1482 420 L902 420 Z" fill="url(#gravp)"/>
+  <!-- right carport posts + shadow -->
+  <g fill="#0b2a12" opacity=".35" filter="url(#soft2)"><ellipse cx="1184" cy="302" rx="14" ry="3"/><ellipse cx="1248" cy="310" rx="14" ry="3"/><ellipse cx="1304" cy="328" rx="14" ry="3"/></g>
+  <g fill="url(#post)"><rect x="1180" y="138" width="7" height="162"/><rect x="1244" y="138" width="7" height="170"/><rect x="1300" y="138" width="7" height="188"/></g>
+
+  <!-- carport / porch roof -->
+  <path d="M92 104 L780 102 L780 128 L92 127 Z" fill="url(#fascia)"/><path d="M92 104 L780 102" stroke="#fff" stroke-width="2.4" opacity=".9"/>
+  <path d="M778 104 L1216 98 L1418 112 L1418 136 L778 130 Z" fill="url(#fascia)"/><path d="M778 104 L1216 98 L1418 112" stroke="#fff" stroke-width="2.4" fill="none" opacity=".9"/>
+  <path d="M92 127 L780 128 L780 142 L92 141 Z" fill="#000" opacity=".16" filter="url(#soft2)"/>
+  <g fill="#0b2a12" opacity=".4" filter="url(#soft2)"><ellipse cx="97" cy="298" rx="14" ry="3"/><ellipse cx="432" cy="297" rx="14" ry="3"/><ellipse cx="782" cy="354" rx="16" ry="4"/><ellipse cx="1408" cy="362" rx="16" ry="4"/></g>
+  <g fill="url(#post)"><rect x="93" y="127" width="8" height="170"/><rect x="428" y="127" width="8" height="168"/><rect x="778" y="128" width="9" height="224"/><rect x="1404" y="134" width="9" height="226"/></g>
+</svg>

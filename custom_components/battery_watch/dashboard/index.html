@@ -40,7 +40,7 @@
   #photo{transition:none}
   #photoInner{position:absolute;inset:0;transition:filter 1.5s}
   #house{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 11%);mask-image:linear-gradient(180deg,transparent 0,#000 11%)}
-  #groundFill{position:absolute;left:0;right:0;top:calc(100% - 24px);background-image:url(house.png);background-repeat:no-repeat;
+  #groundFill{position:absolute;left:0;right:0;top:calc(100% - 24px);background-repeat:no-repeat;
     background-position:0 100%;filter:blur(5px)}
   #groundFill::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
   #hl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -196,7 +196,7 @@
       </defs>
       <g id="winGlow" style="mix-blend-mode:screen">
         <ellipse cx="252" cy="158" rx="46" ry="40" fill="url(#warm)"/><ellipse cx="571" cy="158" rx="44" ry="38" fill="url(#warm)"/>
-        <ellipse cx="636" cy="158" rx="44" ry="38" fill="url(#warm)"/><ellipse cx="737" cy="158" rx="36" ry="34" fill="url(#warm)"/>
+        <ellipse cx="636" cy="158" rx="44" ry="38" fill="url(#warm)"/><ellipse cx="687" cy="158" rx="30" ry="34" fill="url(#warm)"/>
         <ellipse cx="818" cy="158" rx="34" ry="32" fill="url(#warm)"/><ellipse cx="943" cy="158" rx="34" ry="32" fill="url(#warm)"/>
         <ellipse cx="560" cy="205" rx="360" ry="34" fill="url(#warm)" opacity=".35"/>
       </g>
@@ -298,7 +298,7 @@ function msg(t){const m=$("#msg");m.textContent=t;m.style.display="block";clearT
 
 /* =====================  settings (stored on this device)  ===================== */
 const CARD_NAMES={alarm:"Alarm",lock:"Door lock",garage:"Garage",cam:"Cameras",clim:"Climate",devs:"Lights & outlets",batt:"Batteries"};
-const DEF={scale:null,showSummary:null,showIndoor:true,clock24:false,scrim:true,effects:true,glow:"auto",brightness:1,
+const DEF={scale:null,showSummary:null,houseStyle:"digital",showIndoor:true,clock24:false,scrim:true,effects:true,glow:"auto",brightness:1,
   previewTime:"auto",previewWx:"auto",cards:Object.keys(CARD_NAMES),hiddenCards:[],cfg:{}};
 let ST=Object.assign({},DEF);
 try{ Object.assign(ST,JSON.parse(localStorage.getItem("hd_settings")||"{}")); }catch(e){}
@@ -310,6 +310,9 @@ function applySettings(){
   Object.assign(CFG,ST.cfg);
   if(ST.cfg.confirmStr!=null){ try{ CFG.confirmPattern=new RegExp(ST.cfg.confirmStr,"i"); }catch(e){} }
   document.documentElement.style.setProperty("--s",ST.scale??autoScale());
+  const hf=ST.houseStyle==="photo"?"house_photo.png":"house.png";
+  if($("#house").getAttribute("src")!==hf) $("#house").src=hf;
+  $("#groundFill").style.backgroundImage=`url(${hf})`;
   document.body.classList.toggle("scrim",!!ST.scrim); document.body.classList.toggle("noanim",!ST.effects);
   $("#sum").style.display=summaryOn()?"":"none"; $(".center").style.display=ST.showIndoor?"":"none";
   $("#cards").dataset.sig=""; tick(); schedule();
@@ -378,6 +381,8 @@ const BUILD={
       (()=>{ const i=E("input"); i.type="text"; i.value=ST.cfg.confirmStr??CFG.confirmPattern.source; i.onchange=()=>setCfg("confirmStr",i.value); return i; })());
   },
   scene(b){
+    row(b,"House picture","Clean digital render of your home, or the original photo (with trees).",
+      select([["digital","Digital render"],["photo","Photo"]],ST.houseStyle,v=>setST("houseStyle",v)));
     row(b,"Weather & star animation","Turn off if the tablet feels slow.",toggle(ST.effects,v=>setST("effects",v)));
     row(b,"Roofline lights glow","Auto follows your roof lights. Always/Off ignore them.",
       select([["auto","Auto (follow lights)"],["always","Always on"],["off","Off"]],ST.glow,v=>setST("glow",v)));

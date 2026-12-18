@@ -45,3 +45,7 @@ Replace `dashboard/house.png` to use a different photo (sky cut out with a trans
 Saved per device, so a 7" wall tablet can differ from your phone: text size (auto-picks a larger size on small screens), weather summary on/off,
 24-hour clock, text backdrop, card order and visibility, which entities feed each card, lights to hide, animations, glow mode, scene brightness,
 and a time-of-day / weather preview.
+
+### House picture
+The dashboard now uses a clean digital render of the house (no trees). `dashboard/house_digital_source.svg` is the editable source;
+switch back to the original photo in Settings → Scene → *House picture*.
